@@ -1,64 +1,84 @@
 # ShopSense AI 🛍️
 
-### Intelligent Cross-Platform Shopping Assistant
+**Share any product. See if it really fits your needs.**
 
-ShopSense AI is an AI-powered shopping assistant designed to simplify online product discovery and decision-making.
+A mobile-first AI assistant for product discovery and buying decisions.
+Built for the **iQOO Builders Cup** · Productivity track
 
-Instead of repeatedly applying filters, browsing irrelevant listings and manually comparing products across multiple e-commerce platforms, users can simply describe what they need in natural language.
+> **Status:** idea stage. Everything below describes the planned build, not finished features.
 
-ShopSense AI understands their requirements, identifies relevant products, ranks them intelligently and generates explainable recommendations.
+## 🎯 The problem
 
-## 🎯 Problem Statement
+Buying a laptop with a clear need still means repeating filters on every store, copying specs between tabs and guessing which compromise is worth it.
 
-Online shoppers spend considerable time navigating multiple e-commerce platforms, adjusting filters and comparing product specifications. Traditional keyword-based search often fails to understand contextual requirements, resulting in irrelevant recommendations and decision fatigue.
+## 💡 The solution
 
-## 💡 Our Solution
+Say what you need once. ShopSense AI turns it into must-haves and preferences, then applies the same test to every product.
 
-ShopSense AI automates product discovery through:
+> “I need a laptop under ₹70,000 for programming and machine learning, with at least 16 GB RAM and good battery life.”
 
-- **Natural Language Search:** Describe products using everyday language.
-- **Intelligent Filtering:** Extract budget, specifications and usage requirements.
-- **Cross-Platform Discovery:** Find relevant products across supported shopping platforms.
-- **Smart Ranking:** Rank products based on relevance and user preferences.
-- **Explainable Recommendations:** Understand why a product matches or fails requirements.
-- **Intelligent Alternatives:** Suggest compromises when no product satisfies every constraint.
-- **Product Comparison:** Compare shortlisted products side by side.
-
-## 📱 Mobile-First Experience
-
-- Voice-based product searches.
-- Camera-based product identification through images and barcodes.
-- AI-assisted product discovery and comparison.
-
-## 🏗️ Proposed Technology Stack
-
-| Component | Technology |
+| Must have | Prefer |
 |---|---|
-| Frontend | React / React Native |
-| Backend | Python, FastAPI |
-| AI / LLM | Gemini API |
+| Price ≤ ₹70,000 | Longer battery life |
+| RAM ≥ 16 GB | Strong CPU / GPU for ML |
+
+## ✨ Planned features
+
+- **Natural-language requests** by text or voice, editable before searching
+- **Share to ShopSense:** send a product link or screenshot from a shopping app
+- **Clear verdicts:** pass or fail on each must-have, with reasons and data source
+- **Trade-off advisor:** when nothing matches, shows the smallest compromises
+- **Side-by-side comparison** of shortlisted products
+
+### Trade-off example (illustrative)
+
+Request: 32 GB RAM, dedicated GPU, budget ₹50,000. Nothing qualifies.
+
+| Closest option | You give up | You keep |
+|---|---|---|
+| ₹58,000 · 16 GB · dedicated GPU | ₹8,000 extra, half the RAM | GPU |
+| ₹50,000 · 16 GB · integrated GPU | GPU, half the RAM | Budget |
+| ₹74,000 · 32 GB · dedicated GPU | ₹24,000 extra | All specs |
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    A[Text / voice] --> C[Requirement extraction<br/>Gemini]
+    B[Link / screenshot<br/>on-device OCR] --> D[Matching engine<br/>rules + semantic ranking]
+    C --> D
+    E[(Product catalogue<br/>PostgreSQL + pgvector)] --> D
+    D --> F[Ranked results, explanations,<br/>comparisons]
+```
+
+**Design principle:** the LLM never decides whether a product passes. Catalogue data and rules do. The LLM reads the request and words the explanation. Unknown specs are shown as “not verified”.
+
+## 🏗️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Mobile app | React Native + Expo (development build) |
+| On-device | ML Kit text recognition, Android share target |
+| Backend | Python + FastAPI |
+| LLM | Google Gemini API |
 | Embeddings | Sentence Transformers |
-| Vector Search | FAISS |
-| Database | PostgreSQL / MongoDB |
+| Database and vector search | PostgreSQL + pgvector |
+| Design | Figma |
 
-*The final technology stack and integrations will be confirmed during development.*
+## 📦 Product data
 
-## ⚙️ System Workflow
+The first version covers **laptops only**, using a curated catalogue that records the source and date of each entry. Authorised APIs and affiliate feeds may be added later. ShopSense AI does not rely on unrestricted scraping or claim live access to every store.
 
-1. User enters a product requirement through text or voice.
-2. AI extracts structured requirements and preferences.
-3. The system retrieves products from supported sources.
-4. A ranking engine evaluates product relevance.
-5. The application generates recommendations and comparisons.
+## 🗺️ Roadmap
 
-## 🚀 Project Status
+- [ ] **Prototype:** laptop catalogue, text requests, screenshot sharing, rule-based ranking
+- [ ] **Next:** link sharing, voice input, trade-off advisor, comparison view
+- [ ] **Later:** more categories and stores, barcode scanning, Indian languages, price alerts
 
-Currently in the idea validation and initial development stage.
+## 📏 How we will measure success
 
-## 👥 Project Vision
-
-To make online shopping faster, smarter and less time-consuming through intelligent automation.
+The same buying task, with and without ShopSense AI: time to a shortlist, apps opened and must-haves missed.
 
 ---
 
-**ShopSense AI — Search less. Choose smarter.**
+**ShopSense AI: Search less. Compare smarter. Decide better.**
